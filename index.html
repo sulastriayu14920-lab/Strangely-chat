@@ -262,6 +262,7 @@ async function masukAnonim() {
 }
 
 
+
 async function startChat() {
   const status = document.getElementById("status");
 
@@ -270,6 +271,10 @@ async function startChat() {
 
   try {
     const user = await masukAnonim();
+    currentUserId = user.id;
+    currentRoomId = null;
+
+    const waktuMulai = new Date().toISOString();
 
     status.textContent = "Sedang mencari teman...";
 
@@ -283,10 +288,37 @@ async function startChat() {
     if (error) throw error;
 
     if (data.status === "matched") {
-      status.textContent = "Teman ditemukan! ID ruang chat: " + data.room_id;
+      currentRoomId = data.room_id;
     } else {
       status.textContent = "Sedang mencari teman. Mohon tunggu...";
+
+      while (!currentRoomId) {
+        await new Promise(resolve => setTimeout(resolve, 2000));
+
+        const { data: room, error: roomError } =
+          await supabaseClient
+            .from("chat_rooms")
+            .select("id")
+            .or("user1_id.eq." + user.id + ",user2_id.eq." + user.id)
+            .gt("created_at", waktuMulai)
+            .order("created_at", { ascending: false })
+            .limit(1)
+            .maybeSingle();
+
+        if (roomError) throw roomError;
+
+        if (room) {
+          currentRoomId = room.id;
+        }
+      }
     }
+
+    status.textContent = "Teman ditemukan! Kamu sudah terhubung.";
+
+    document.getElementById("chatBox").style.display = "block";
+
+    await loadMessages();
+    startRealtimeChat();
 
   } catch (error) {
     status.textContent = "Gagal mencari teman: " + error.message;
@@ -294,8 +326,99 @@ async function startChat() {
 }
 
 
+
+
 console.log("Supabase berhasil dihubungkan!");
+  
+let currentRoomId = null;
+let currentUserId = null;
+let chatChannel = null;
+
+async function loadMessages() {
+  if (!currentRoomId) return;
+
+  const { data, error } = await supabaseClient
+    .from("chat_messages")
+    .select("sender_id, content, created_at")
+    .eq("room_id", currentRoomId)
+    .order("created_at", { ascending: true });
+
+  if (error) {
+    console.error(error);
+    return;
+  }
+
+  const box = document.getElementById("chatMessages");
+  box.innerHTML = "";
+
+  data.forEach(message => {
+    const item = document.createElement("div");
+    item.textContent =
+      (message.sender_id === currentUserId ? "Kamu: " : "Teman: ") +
+      message.content;
+    item.style.padding = "8px";
+    box.appendChild(item);
+  });
+
+  box.scrollTop = box.scrollHeight;
+}
+
+async function sendMessage() {
+  const input = document.getElementById("messageInput");
+  const content = input.value.trim();
+
+  if (!content || !currentRoomId || !currentUserId) return;
+
+  const { error } = await supabaseClient
+    .from("chat_messages")
+    .insert({
+      room_id: currentRoomId,
+      sender_id: currentUserId,
+      content: content
+    });
+
+  if (error) {
+    alert("Pesan gagal dikirim: " + error.message);
+    return;
+  }
+
+  input.value = "";
+  await loadMessages();
+}
+
+function startRealtimeChat() {
+  if (chatChannel) {
+    supabaseClient.removeChannel(chatChannel);
+  }
+
+  chatChannel = supabaseClient
+    .channel("chat-" + currentRoomId)
+    .on(
+      "postgres_changes",
+      {
+        event: "INSERT",
+        schema: "public",
+        table: "chat_messages",
+        filter: "room_id=eq." + currentRoomId
+      },
+      () => loadMessages()
+    )
+    .subscribe();
+}
+
 </script>
 
-</body>
+
+<div id="chatBox" style="display:none; margin:20px auto; max-width:600px; padding:20px; background:#17172b; border-radius:15px; color:white;">
+  <h2>STRANGERLY CHAT</h2>
+  <p id="chatStatus">Terhubung ke ruang chat</p>
+
+  <div id="chatMessages" style="height:300px; overflow-y:auto; background:#101020; padding:12px; border-radius:10px; margin-bottom:12px;">
+  </div>
+
+  <div style="display:flex; gap:8px;">
+    <input id="messageInput" type="text" placeholder="Tulis pesan..." style="flex:1; padding:12px; border-radius:8px;">
+    <button onclick="sendMessage()" style="padding:12px; border-radius:8px;">Kirim</button>
+  </div>
+</div> </body>
 </html>
