@@ -152,5 +152,33 @@ function startChat(){
  "Tampilan berhasil! Sistem pencarian teman belum diaktifkan. Tahap berikutnya kita hubungkan database dan random matching.";
 }
 </script>
+ </script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://trzapvcfzbbwobkjsvys.supabase.co";
+const SUPABASE_KEY = "sb_publishable_I8Y_cTH8Huuoid6MzqwmKA_HekdASRb";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+async function masukAnonim() {
+  const { data, error } = await supabaseClient.auth.signInAnonymously();
+
+  if (error) {
+    alert("Gagal masuk: " + error.message);
+    return null;
+  }
+
+  return data.user;
+}
+
+console.log("Supabase berhasil dihubungkan!");
+</script>
+
 </body>
 </html>
+
