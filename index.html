@@ -261,27 +261,38 @@ async function masukAnonim() {
   return data.user;
 }
 
-async function startChat() {
 
+async function startChat() {
   const status = document.getElementById("status");
 
   status.style.display = "block";
   status.textContent = "Menghubungkan ke server...";
 
   try {
-
     const user = await masukAnonim();
 
-    status.textContent =
-      "Berhasil masuk secara anonim! ID pengguna: " + user.id;
+    status.textContent = "Sedang mencari teman...";
+
+    const { data, error } = await supabaseClient.rpc("find_match", {
+      p_region: document.getElementById("region").value,
+      p_gender: document.getElementById("gender").value,
+      p_looking_for: "any",
+      p_country: document.getElementById("country").value
+    });
+
+    if (error) throw error;
+
+    if (data.status === "matched") {
+      status.textContent = "Teman ditemukan! ID ruang chat: " + data.room_id;
+    } else {
+      status.textContent = "Sedang mencari teman. Mohon tunggu...";
+    }
 
   } catch (error) {
-
-    status.textContent =
-      "Gagal terhubung: " + error.message;
-
+    status.textContent = "Gagal mencari teman: " + error.message;
   }
 }
+
 
 console.log("Supabase berhasil dihubungkan!");
 </script>
