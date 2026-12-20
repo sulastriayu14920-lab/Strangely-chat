@@ -185,15 +185,8 @@ footer {
       <option value="female">Perempuan</option>
     </select>
 
-    <label>Negara</label>
-    <select id="country">
-      <option value="all">Semua Negara</option>
-      <option value="Indonesia">Indonesia</option>
-      <option value="Malaysia">Malaysia</option>
-      <option value="Singapore">Singapura</option>
-      <option value="Philippines">Filipina</option>
-      <option value="Thailand">Thailand</option>
-    </select>
+    ALTER TABLE public.chat_queue
+ADD COLUMN IF NOT EXISTS user_country text;
 
     <button class="start" onclick="startChat()">
       MULAI CHAT
