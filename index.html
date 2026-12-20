@@ -251,33 +251,47 @@ async function masukAnonim() {
 }
 
 
+async function deteksiNegara() {
+  const response = await fetch("https://ipwho.is/");
+  const data = await response.json();
+
+  if (!data.success || !data.country) {
+    throw new Error("Negara kamu gagal dideteksi. Coba lagi.");
+  }
+
+  return data.country;
+}
 
 async function startChat() {
   const status = document.getElementById("status");
 
   status.style.display = "block";
-  status.textContent = "Menghubungkan ke server...";
+  status.textContent = "Mendeteksi negara kamu...";
 
   try {
     const user = await masukAnonim();
     currentUserId = user.id;
     currentRoomId = null;
 
+    const negaraSaya = await deteksiNegara();
     const waktuMulai = new Date().toISOString();
 
     status.textContent = "Sedang mencari teman...";
 
-    const { data, error } = await supabaseClient.rpc("find_match", {
+    const { data, error } = await supabaseClient.rpc("find_match_v2", {
       p_region: document.getElementById("region").value,
       p_gender: document.getElementById("gender").value,
       p_looking_for: "any",
-      p_country: document.getElementById("country").value
+      p_user_country: negaraSaya
     });
 
     if (error) throw error;
 
+    let negaraTeman = null;
+
     if (data.status === "matched") {
       currentRoomId = data.room_id;
+      negaraTeman = data.partner_country;
     } else {
       status.textContent = "Sedang mencari teman. Mohon tunggu...";
 
@@ -287,33 +301,57 @@ async function startChat() {
         const { data: room, error: roomError } =
           await supabaseClient
             .from("chat_rooms")
-            .select("id")
-            .or("user1_id.eq." + user.id + ",user2_id.eq." + user.id)
-            .gt("created_at", waktuMulai)
-            .order("created_at", { ascending: false })
-            .limit(1)
+            .select("id,user1_id,user2_id,user1_country,user2_country")
+            .eq("id", currentRoomId || "00000000-0000-0000-0000-000000000000")
             .maybeSingle();
 
         if (roomError) throw roomError;
 
         if (room) {
           currentRoomId = room.id;
+          negaraTeman = room.user1_id === user.id
+            ? room.user2_country
+            : room.user1_country;
+        }
+
+        if (!currentRoomId) {
+          const { data: newRoom, error: newRoomError } =
+            await supabaseClient
+              .from("chat_rooms")
+              .select("id,user1_id,user2_id,user1_country,user2_country")
+              .or("user1_id.eq." + user.id + ",user2_id.eq." + user.id)
+              .gt("created_at", waktuMulai)
+              .order("created_at", { ascending: false })
+              .limit(1)
+              .maybeSingle();
+
+          if (newRoomError) throw newRoomError;
+
+          if (newRoom) {
+            currentRoomId = newRoom.id;
+            negaraTeman = newRoom.user1_id === user.id
+              ? newRoom.user2_country
+              : newRoom.user1_country;
+          }
         }
       }
     }
 
-    status.textContent = "Teman ditemukan! Kamu sudah terhubung.";
+    document.getElementById("chatStatus").textContent =
+      negaraTeman
+        ? "Kamu terhubung dengan seseorang dari " + negaraTeman + "."
+        : "Teman ditemukan!";
 
     document.getElementById("homeScreen").style.display = "none";
-document.getElementById("chatBox").style.display = "block";
+    document.getElementById("chatBox").style.display = "block";
+
     await loadMessages();
     startRealtimeChat();
 
   } catch (error) {
     status.textContent = "Gagal mencari teman: " + error.message;
   }
-}
-
+} 
 
 
 
