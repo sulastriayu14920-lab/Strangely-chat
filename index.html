@@ -145,12 +145,23 @@ footer{color:#777;text-align:center;padding:30px;font-size:12px}
 </footer>
 
 <script>
-function startChat(){
- const status=document.getElementById("status");
- status.style.display="block";
- status.textContent=
- "Tampilan berhasil! Sistem pencarian teman belum diaktifkan. Tahap berikutnya kita hubungkan database dan random matching.";
+
+async function startChat(){
+  const status = document.getElementById("status");
+
+  status.style.display = "block";
+  status.textContent = "Menghubungkan ke server...";
+
+  const user = await masukAnonim();
+
+  if (!user) {
+    status.textContent = "Gagal terhubung. Silakan coba lagi.";
+    return;
+  }
+
+  status.textContent = "Berhasil masuk secara anonim! ID pengguna: " + user.id;
 }
+
 </script>
  </script>
 
