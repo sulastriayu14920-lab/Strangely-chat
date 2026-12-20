@@ -6,170 +6,236 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#111225">
 <title>STRANGERLY - Anonymous Chat</title>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#101122;
- color:white;
- min-height:100vh;
+* {
+  box-sizing: border-box;
 }
-header{
- display:flex;justify-content:space-between;
- align-items:center;padding:22px 7%;
- border-bottom:1px solid #292941;
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101122;
+  color: white;
+  min-height: 100vh;
 }
-.logo{font-size:25px;font-weight:900;color:#bba4ff}
-.tag{color:#aaa;font-size:12px}
-main{
- max-width:850px;margin:55px auto;
- padding:20px;text-align:center;
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 7%;
+  border-bottom: 1px solid #292941;
 }
-h1{font-size:clamp(36px,8vw,65px);margin:15px 0}
-h1 span{color:#bba4ff}
-.subtitle{color:#b5b5c8;line-height:1.7}
-.panel{
- background:#1c1d35;
- border:1px solid #343451;
- border-radius:22px;
- padding:25px;
- max-width:520px;
- margin:35px auto;
- text-align:left;
+
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  color: #bba4ff;
 }
-label{display:block;margin:18px 0 9px;font-size:14px}
-select{
- width:100%;padding:15px;
- border-radius:10px;
- background:#292a45;color:white;
- border:1px solid #454564;font-size:15px;
+
+.tag {
+  color: #aaa;
+  font-size: 12px;
 }
-button{
- border:0;border-radius:12px;
- padding:16px;font-size:15px;
- font-weight:bold;cursor:pointer;
+
+main {
+  max-width: 850px;
+  margin: 55px auto;
+  padding: 20px;
+  text-align: center;
 }
-.start{
- width:100%;margin-top:25px;
- color:#171329;
- background:linear-gradient(100deg,#c7aaff,#8c75ef);
+
+h1 {
+  font-size: clamp(36px, 8vw, 65px);
+  margin: 15px 0;
 }
-.features{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:12px;margin-top:40px;
+
+h1 span {
+  color: #bba4ff;
 }
-.feature{
- background:#1c1d35;padding:20px 10px;
- border:1px solid #343451;border-radius:14px;
+
+.subtitle {
+  color: #b5b5c8;
+  line-height: 1.7;
 }
-.feature b{display:block;margin-bottom:8px}
-.feature small{color:#aaa}
-#status{
- display:none;background:#252642;
- padding:18px;border-radius:12px;
- margin-top:18px;color:#d6c9ff;
+
+.panel {
+  background: #1c1d35;
+  border: 1px solid #343451;
+  border-radius: 22px;
+  padding: 25px;
+  max-width: 520px;
+  margin: 35px auto;
+  text-align: left;
 }
-footer{color:#777;text-align:center;padding:30px;font-size:12px}
-@media(max-width:500px){
- main{margin:35px auto}
- .features{grid-template-columns:1fr}
+
+label {
+  display: block;
+  margin: 18px 0 9px;
+  font-size: 14px;
+}
+
+select {
+  width: 100%;
+  padding: 15px;
+  border-radius: 10px;
+  background: #292a45;
+  color: white;
+  border: 1px solid #454564;
+  font-size: 15px;
+}
+
+button {
+  border: 0;
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.start {
+  width: 100%;
+  margin-top: 25px;
+  color: #171329;
+  background: linear-gradient(100deg, #c7aaff, #8c75ef);
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 40px;
+}
+
+.feature {
+  background: #1c1d35;
+  padding: 20px 10px;
+  border: 1px solid #343451;
+  border-radius: 14px;
+}
+
+.feature b {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.feature small {
+  color: #aaa;
+}
+
+#status {
+  display: none;
+  background: #252642;
+  padding: 18px;
+  border-radius: 12px;
+  margin-top: 18px;
+  color: #d6c9ff;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  color: #777;
+  text-align: center;
+  padding: 30px;
+  font-size: 12px;
+}
+
+@media(max-width:500px) {
+  main {
+    margin: 35px auto;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+  }
 }
 </style>
 </head>
+
 <body>
+
 <header>
- <div class="logo">STRANGERLY</div>
- <div class="tag">ANONYMOUS CHAT</div>
+  <div class="logo">STRANGERLY</div>
+  <div class="tag">ANONYMOUS CHAT</div>
 </header>
 
 <main>
- <div style="color:#bba4ff">✦ MEET NEW PEOPLE ✦</div>
- <h1>Meet. <span>Chat.</span><br>Connect.</h1>
- <p class="subtitle">
- Temukan teman baru dari Indonesia maupun seluruh dunia.
- Ngobrol secara anonim tanpa perlu membuat akun.
- </p>
 
- <section class="panel">
-  <h2>Mulai percakapan</h2>
-  <p class="subtitle">Atur teman ngobrol yang ingin kamu temukan.</p>
+  <h1>Meet. <span>Chat.</span> Connect.</h1>
 
-  <label for="region">Wilayah teman</label>
-  <select id="region">
-   <option value="world">🌍 Seluruh Dunia</option>
-   <option value="indonesia">🇮🇩 Indonesia</option>
-  </select>
+  <p class="subtitle">
+    Temukan teman baru dari berbagai tempat.
+    Ngobrol secara anonim dan mulai pertemanan baru.
+  </p>
 
-  <label for="gender">Gender teman</label>
-  <select id="gender">
-   <option value="any">Semua gender</option>
-   <option value="male">Laki-laki</option>
-   <option value="female">Perempuan</option>
-  </select>
+  <div class="panel">
 
-  <label for="country">Negara</label>
-  <select id="country">
-   <option value="any">Semua negara</option>
-   <option value="ID">Indonesia</option>
-   <option value="MY">Malaysia</option>
-   <option value="SG">Singapura</option>
-   <option value="PH">Filipina</option>
-   <option value="TH">Thailand</option>
-  </select>
+    <label>Wilayah</label>
+    <select id="region">
+      <option value="world">Seluruh Dunia</option>
+      <option value="indonesia">Indonesia</option>
+    </select>
 
-  <button class="start" onclick="startChat()">
-   MULAI CHAT →
-  </button>
-  <div id="status"></div>
- </section>
+    <label>Gender kamu</label>
+    <select id="gender">
+      <option value="any">Semua</option>
+      <option value="male">Laki-laki</option>
+      <option value="female">Perempuan</option>
+    </select>
 
- <div class="features">
-  <div class="feature">
-   <b>💬 Chat Teks</b>
-   <small>Pesan langsung</small>
+    <label>Negara</label>
+    <select id="country">
+      <option value="all">Semua Negara</option>
+      <option value="Indonesia">Indonesia</option>
+      <option value="Malaysia">Malaysia</option>
+      <option value="Singapore">Singapura</option>
+      <option value="Philippines">Filipina</option>
+      <option value="Thailand">Thailand</option>
+    </select>
+
+    <button class="start" onclick="startChat()">
+      MULAI CHAT
+    </button>
+
+    <div id="status"></div>
+
   </div>
-  <div class="feature">
-   <b>🎙️ Voice Note</b>
-   <small>Kirim rekaman suara</small>
+
+  <div class="features">
+
+    <div class="feature">
+      <b>Text Chat</b>
+      <small>Obrolan pribadi</small>
+    </div>
+
+    <div class="feature">
+      <b>Voice Note</b>
+      <small>Pesan suara</small>
+    </div>
+
+    <div class="feature">
+      <b>Private Photo</b>
+      <small>Berbagi foto pribadi</small>
+    </div>
+
   </div>
-  <div class="feature">
-   <b>📸 Foto Rahasia</b>
-   <small>Foto sekali lihat</small>
-  </div>
- </div>
+
 </main>
 
 <footer>
- STRANGERLY © 2026 · Anonymous Chat Platform
+  STRANGERLY © 2026 · Anonymous Chat Platform
 </footer>
-
-<script>
-
-async function startChat(){
-  const status = document.getElementById("status");
-
-  status.style.display = "block";
-  status.textContent = "Menghubungkan ke server...";
-
-  const user = await masukAnonim();
-
-  if (!user) {
-    status.textContent = "Gagal terhubung. Silakan coba lagi.";
-    return;
-  }
-
-  status.textContent = "Berhasil masuk secara anonim! ID pengguna: " + user.id;
-}
-
-</script>
- </script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-const SUPABASE_URL = "https://trzapvcfzbbwobkjsvys.supabase.co";
-const SUPABASE_KEY = "sb_publishable_I8Y_cTH8Huuoid6MzqwmKA_HekdASRb";
+const SUPABASE_URL =
+  "https://trzapvcfzbbwobkjsvys.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_I8Y_cTH8Huuoid6MzqwmKA_HekdASRb";
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
@@ -177,14 +243,44 @@ const supabaseClient = window.supabase.createClient(
 );
 
 async function masukAnonim() {
-  const { data, error } = await supabaseClient.auth.signInAnonymously();
+
+  const { data: sessionData } =
+    await supabaseClient.auth.getSession();
+
+  if (sessionData.session) {
+    return sessionData.session.user;
+  }
+
+  const { data, error } =
+    await supabaseClient.auth.signInAnonymously();
 
   if (error) {
-    alert("Gagal masuk: " + error.message);
-    return null;
+    throw error;
   }
 
   return data.user;
+}
+
+async function startChat() {
+
+  const status = document.getElementById("status");
+
+  status.style.display = "block";
+  status.textContent = "Menghubungkan ke server...";
+
+  try {
+
+    const user = await masukAnonim();
+
+    status.textContent =
+      "Berhasil masuk secara anonim! ID pengguna: " + user.id;
+
+  } catch (error) {
+
+    status.textContent =
+      "Gagal terhubung: " + error.message;
+
+  }
 }
 
 console.log("Supabase berhasil dihubungkan!");
@@ -192,4 +288,3 @@ console.log("Supabase berhasil dihubungkan!");
 
 </body>
 </html>
-
