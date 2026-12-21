@@ -336,15 +336,26 @@ async function startChat() {
       }
     }
 
-    document.getElementById("chatStatus").textContent =
-      negaraTeman
-        ? "Kamu terhubung dengan seseorang dari " + negaraTeman + "."
-        : "Teman ditemukan!";
+        document.getElementById("chatStatus").textContent = "";
 
     document.getElementById("homeScreen").style.display = "none";
     document.getElementById("chatBox").style.display = "block";
 
     await loadMessages();
+
+    const pesanNegara = document.createElement("div");
+
+    pesanNegara.textContent = negaraTeman
+      ? "🌍 Kamu terhubung dengan seseorang dari " + negaraTeman + "."
+      : "Teman ditemukan!";
+
+    pesanNegara.style.cssText =
+      "text-align:center; padding:12px; margin:10px 0; " +
+      "background:#25253d; color:#ffffff; border-radius:12px; " +
+      "font-size:14px;";
+
+    document.getElementById("chatMessages").prepend(pesanNegara);
+
     startRealtimeChat();
 
   } catch (error) {
