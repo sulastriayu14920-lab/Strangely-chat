@@ -476,11 +476,27 @@ function startRealtimeChat() {
         table: "chat_messages",
         filter: "room_id=eq." + currentRoomId
       },
-      () => loadMessages()
+      async (payload) => {
+        await loadMessages();
+
+        if (
+          payload.new.sender_id !== currentUserId &&
+          payload.new.content ===
+            "Teman telah meninggalkan percakapan."
+        ) {
+          const input =
+            document.getElementById("messageInput");
+
+          input.disabled = true;
+          input.placeholder = "Percakapan telah berakhir";
+          document.getElementById("sendButton").disabled = true;
+          document.getElementById("chatStatus")
+            .textContent = "Percakapan telah berakhir.";
+        }
+      }
     )
     .subscribe();
 }
-
 </script>
 
 
@@ -503,7 +519,7 @@ function startRealtimeChat() {
 
   <div style="display:flex; gap:8px;">
     <input id="messageInput" type="text" placeholder="Tulis pesan..." style="flex:1; padding:12px; border-radius:8px;">
-    <button onclick="sendMessage()" style="padding:12px; border-radius:8px;">Kirim</button>
+    <button id="sendButton" onclick="sendMessage()" style="padding:12px; border-radius:8px;">Kirim</button>
   </div>
 </div> </body>
 </html>
