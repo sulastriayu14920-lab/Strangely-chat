@@ -261,6 +261,11 @@ async function deteksiNegara() {
   return data.country;
 }
 async function skipChat() {
+  if (chatChannel) {
+    await supabaseClient.removeChannel(chatChannel);
+    chatChannel = null;
+  }
+
   if (currentRoomId && currentUserId) {
     const { error } = await supabaseClient
       .from("chat_messages")
@@ -286,7 +291,21 @@ async function skipChat() {
     }
   }
 
-  location.reload();
+  currentRoomId = null;
+
+  document.getElementById("chatMessages").innerHTML = "";
+  document.getElementById("chatStatus").textContent = "";
+
+  const input = document.getElementById("messageInput");
+  input.disabled = false;
+  input.placeholder = "Tulis pesan...";
+
+  document.getElementById("sendButton").disabled = false;
+
+  document.getElementById("chatBox").style.display = "none";
+  document.getElementById("homeScreen").style.display = "block";
+
+  startChat();
 }
 async function startChat() {
   const status = document.getElementById("status");
