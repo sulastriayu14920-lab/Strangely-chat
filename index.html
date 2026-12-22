@@ -260,7 +260,22 @@ async function deteksiNegara() {
 
   return data.country;
 }
-function skipChat() {
+async function skipChat() {
+  if (currentRoomId && currentUserId) {
+    const { error } = await supabaseClient
+      .from("chat_messages")
+      .insert({
+        room_id: currentRoomId,
+        sender_id: currentUserId,
+        content: "Teman telah meninggalkan percakapan."
+      });
+
+    if (error) {
+      alert("Gagal keluar dari chat: " + error.message);
+      return;
+    }
+  }
+
   location.reload();
 }
 async function startChat() {
